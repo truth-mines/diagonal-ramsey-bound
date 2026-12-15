@@ -33,7 +33,7 @@ theorem forcesMono_iff_simpleGraph (k n : ℕ) :
         exact ⟨hxy, by simpa using hc⟩
       · have hc := hb y hy x hx hgt
         have hna : ¬ G.Adj y x := by simpa using hc
-        exact ⟨hxy, fun hadj => hna (G.symm hadj)⟩
+        exact ⟨hxy, fun hadj => hna (G.symm.symm _ _ hadj)⟩
     · left
       refine ⟨?_, hs⟩
       intro x hx y hy hxy
@@ -41,18 +41,16 @@ theorem forcesMono_iff_simpleGraph (k n : ℕ) :
       · have hc := hb x hx y hy hlt
         simpa using hc
       · have hc := hb y hy x hx hgt
-        exact G.symm (by simpa using hc)
+        exact G.symm.symm _ _ (by simpa using hc)
   · intro h colour
     let G : SimpleGraph (Fin n) := {
       Adj x y := (x < y ∧ colour x y = true) ∨ (y < x ∧ colour y x = true)
-      symm := by
-        intro x y hxy
+      symm := ⟨fun _ _ hxy => by
         rcases hxy with hxy | hxy
         · exact Or.inr hxy
-        · exact Or.inl hxy
-      loopless := by
-        intro x hx
-        rcases hx with ⟨h, _⟩ | ⟨h, _⟩ <;> exact lt_irrefl _ h
+        · exact Or.inl hxy⟩
+      loopless := ⟨fun _ hx => by
+        rcases hx with ⟨h, _⟩ | ⟨h, _⟩ <;> exact lt_irrefl _ h⟩
     }
     obtain ⟨S, hS | hS⟩ := h G
     · refine ⟨S, hS.2, true, ?_⟩
@@ -64,7 +62,8 @@ theorem forcesMono_iff_simpleGraph (k n : ℕ) :
     · refine ⟨S, hS.2, false, ?_⟩
       intro x hx y hy hlt
       have hadj : Gᶜ.Adj x y := hS.1 hx hy (ne_of_lt hlt)
-      have hna : ¬ G.Adj x y := (SimpleGraph.compl_adj.mp hadj).2
+      rw [SimpleGraph.compl_adj] at hadj
+      have hna : ¬ G.Adj x y := hadj.2
       cases hc : colour x y
       · rfl
       · exfalso
@@ -93,7 +92,7 @@ private theorem forcesMono_mono_left {k m n : ℕ} (hkm : k ≤ m) (hm : ForcesM
 private theorem forcesMono_mono_right {k n m : ℕ} (hnm : n ≤ m) (hn : ForcesMono k n) :
     ForcesMono k m := by
   intro colour
-  let emb : Fin n ↪ Fin m := ⟨Fin.castLE hnm, fun _ _ h => Fin.ext (congrArg Fin.val h)⟩
+  let emb : Fin n ↪ Fin m := ⟨Fin.castLE hnm, fun _ _ h => Fin.ext (by simpa using congrArg Fin.val h)⟩
   obtain ⟨s, hs, b, hb⟩ := hn (fun x y => colour (emb x) (emb y))
   refine ⟨s.map emb, by simp [hs], b, ?_⟩
   intro x hx y hy hxy
@@ -159,14 +158,14 @@ theorem diagonalRamseyNumber_three : diagonalRamseyNumber 3 = 6 := by
     let red := rest.filter (fun u => colour 0 u = true)
     let blue := rest.filter (fun u => colour 0 u = false)
     have hrest : rest.card = 5 := by decide
+    have hdisj : Disjoint red blue :=
+      Finset.disjoint_filter.mpr fun _ _ h1 h2 => by simp [h1] at h2
+    have hunion : red ∪ blue = rest := by
+      ext u
+      simp only [red, blue, Finset.mem_union, Finset.mem_filter]
+      cases colour 0 u <;> simp
     have hpart : red.card + blue.card = 5 := by
-      have h := Finset.filter_card_add_filter_neg_card_eq_card (s := rest)
-        (p := fun u => colour 0 u = true)
-      have hblue : blue = rest.filter (fun u => ¬ colour 0 u = true) := by
-        ext u
-        simp [blue]
-      rw [hrest] at h
-      simpa [red, hblue] using h
+      rw [← Finset.card_union_of_disjoint hdisj, hunion, hrest]
     have hbranch : ∃ c : Bool, ∃ T ⊆ rest, 3 ≤ T.card ∧ ∀ u ∈ T, colour 0 u = c := by
       by_cases hr : 3 ≤ red.card
       · exact ⟨true, red, Finset.filter_subset _ _, hr, fun u hu => (Finset.mem_filter.mp hu).2⟩
@@ -184,21 +183,20 @@ theorem diagonalRamseyNumber_three : diagonalRamseyNumber 3 = 6 := by
         · simp [ne_of_lt hu0, ne_of_lt hv0]
       · intro x hx y hy hxy
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
-        rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl
-        · exact absurd hxy (lt_irrefl _)
-        · exact hTc u hu
-        · exact hTc v hv
-        · exact absurd (lt_trans hu0 hxy) (lt_irrefl _)
-        · exact absurd hxy (lt_irrefl _)
-        · exact hcol
-        · exact absurd (lt_trans hv0 hxy) (lt_irrefl _)
-        · exact absurd (lt_trans huv hxy) (lt_irrefl _)
-        · exact absurd hxy (lt_irrefl _)
-    · push_neg at hex
-      obtain ⟨s, hsT, hscard⟩ := Finset.exists_subset_card_eq hTcard
+        rcases hx with hx0 | hxu | hxv <;> rcases hy with hy0 | hyu | hyv
+        · rw [hx0, hy0] at hxy; exact absurd hxy (lt_irrefl _)
+        · rw [hx0, hyu]; exact hTc u hu
+        · rw [hx0, hyv]; exact hTc v hv
+        · rw [hxu, hy0] at hxy; exact absurd (lt_trans hu0 hxy) (lt_irrefl _)
+        · rw [hxu, hyu] at hxy; exact absurd hxy (lt_irrefl _)
+        · rw [hxu, hyv]; exact hcol
+        · rw [hxv, hy0] at hxy; exact absurd (lt_trans hv0 hxy) (lt_irrefl _)
+        · rw [hxv, hyu] at hxy; exact absurd (lt_trans huv hxy) (lt_irrefl _)
+        · rw [hxv, hyv] at hxy; exact absurd hxy (lt_irrefl _)
+    · obtain ⟨s, hsT, hscard⟩ := Finset.exists_subset_card_eq hTcard
       refine ⟨s, hscard, !c, ?_⟩
       intro x hx y hy hxy
-      have hne : colour x y ≠ c := hex x (hsT hx) y (hsT hy) hxy
+      have hne : colour x y ≠ c := fun hcol => hex ⟨x, hsT hx, y, hsT hy, hxy, hcol⟩
       cases hc : colour x y <;> cases c <;> simp_all
   have hnot5 : ¬ ForcesMono 3 5 := by
     intro h
