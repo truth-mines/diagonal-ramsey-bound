@@ -95,10 +95,10 @@ non-degenerate (it does not fall back to `sInf ∅ = 0`).
 | `DiagonalRamseyImpl/Concentration.lean` | `Optimum.small_mass`, `allowance_compare`, `raised_pivots` |
 | `DiagonalRamseyImpl/Correlation.lean` | `total`, `mass`, `prob`, `factor`, `diff`, `centered`, `tilt`, `gram` |
 | `DiagonalRamseyImpl/Descent.lean` | `Arena`, `Arena.shrink`, `Arena.left`, `Arena.right`, `cap`, `side`, `Stable` |
-| `DiagonalRamseyImpl/Enclosure.lean` | `combine`, `envelope`, `expQ`, `corner`, `factorQ`, `low`, `high`, `slope` |
+| `DiagonalRamseyImpl/Enclosure.lean` | `combine`, `envelope`, `expQ`, `corner`, `factorQ`, `low`, `slope` |
 | `DiagonalRamseyImpl/FinalPrices.lean` | `excess`, `excess_val`, `Logs`, `Logs.check`, `Logs.Valid`, `Logs.sound`, `Price`, `Price.check` |
-| `DiagonalRamseyImpl/Fixed.lean` | `scale`, `prec`, `val`, `scale_pos`, `prec_pos`, `val_nn`, `val_pos`, `val_lt_one` |
-| `DiagonalRamseyImpl/Game.lean` | `Game`, `Game.restrict`, `Game.redMove`, `Game.blueMove`, `budget`, `allowance`, `Pivots` |
+| `DiagonalRamseyImpl/Fixed.lean` | `prec`, `val`, `scale_pos`, `prec_pos`, `val_nn`, `val_pos`, `val_lt_one` |
+| `DiagonalRamseyImpl/Game.lean` | `Game`, `Game.restrict`, `Game.redMove`, `Game.blueMove`, `allowance`, `allowance_pos`, `Pivots` |
 | `DiagonalRamseyImpl/Graph.lean` | `Avoid`, `Avoid.mono`, `Avoid.pos`, `nb`, `nb_sub`, `Avoid.step`, `nb_union`, `sum_nb` |
 | `DiagonalRamseyImpl/Grids.lean` | `balancedGrid`, `redGrid`, `blueGrid` |
 | `DiagonalRamseyImpl/Intervals.lean` | `Verified`, `total`, `pad`, `pad_pos`, `costs`, `Segment`, `check`, `sound` |
