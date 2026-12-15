@@ -167,7 +167,7 @@ lake comparator --config comparator.json
   sufficiently large $k$.
 - **`https://github.com/w2ll2am/diagonal-ramsey`** (Zhipu Zhao, William Booth-Clibborn, and Casper
   Schwahn): Lean 4 formalization proving $R(k, k) \le 3.4986238^k$ for all sufficiently large $k$.
-- **`https://github.com/autonomy414941/truth-mines/pull/453`** (Toru Tanaka, commit
+- **`https://github.com/tomato414941/truth-mines/pull/453`** (Toru Tanaka, commit
   `1fd8fcaab915589c50e4ab690a7b03d0b465ff5e`): source monorepo pull request packaged here into a
   standalone Palomar Comparator repository.
 

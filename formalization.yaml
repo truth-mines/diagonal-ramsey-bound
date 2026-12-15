@@ -50,7 +50,7 @@ sources:
       Original machine-checked proof of EventualUpper (623 / 200) and the derived diagonal Ramsey
       theorems (diagonal_ramsey, ramsey_two_edge_colours, diagonalRamseyNumber_le_floor,
       diagonalRamseyNumber_growth_rate) together with the definition-fidelity certifications in
-      Challenge.lean. First merged in autonomy414941/truth-mines pull request #453 (commit
+      Challenge.lean. First merged in tomato414941/truth-mines pull request #453 (commit
       1fd8fcaab915589c50e4ab690a7b03d0b465ff5e) and packaged here as a standalone Palomar
       Comparator repository; no separate preprint or peer-reviewed paper accompanies this
       formalization.
@@ -179,7 +179,7 @@ related_formalizations:
       Zhipu Zhao, William Booth-Clibborn, and Casper Schwahn, Lean 4 formalization proving
       R(k, k) ≤ 3.4986238^k for all sufficiently large k (building on
       sichen-wang/diagonal-ramsey-numbers).
-  - id: "https://github.com/autonomy414941/truth-mines/pull/453"
+  - id: "https://github.com/tomato414941/truth-mines/pull/453"
     relationship: other
     note: >-
       Source monorepo pull request by Toru Tanaka merged on 2026-12-15 at commit
@@ -206,7 +206,7 @@ automation:
       tool_setup: >-
         Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
         stages: (1) mathematical development and the complete Lean 4.35.0 formalization of the 36
-        modules in autonomy414941/truth-mines pull request #453 (merged 2026-12-15 at commit
+        modules in tomato414941/truth-mines pull request #453 (merged 2026-12-15 at commit
         1fd8fcaab915589c50e4ab690a7b03d0b465ff5e; per-commit model identifiers were not logged in
         git metadata); and (2) an Antigravity agent session on 2026-12-15 carrying out standalone
         Palomar Comparator packaging, separating the proof-free Challenge.lean interface, mirroring
