@@ -66,7 +66,7 @@ structure Logs.Valid (p z : ℕ) (d : Logs) : Prop where
   lower : 0.16 ≤ val p
   upper : p < scale
   full : -log (val p) ≤ val d.inv
-  partialLog : log (DiagonalRamsey.boost (val p) (val z)) ≤ val d.boost
+  partialLog : log (DiagonalRamseyImpl.boost (val p) (val z)) ≤ val d.boost
 
 theorem Logs.sound {p z : ℕ} {d : Logs} (h : d.check p z) (hz : z < scale) :
     d.Valid p z := by

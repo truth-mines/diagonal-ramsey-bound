@@ -33,7 +33,7 @@ structure Ready (H : ℕ) (h J a p θ : ℝ) : Prop where
   upper : p ≤ 1
   positive : 0 ≤ θ
   lt_one : θ < 1
-  partial_bound : DiagonalRamsey.tilt p θ h ≤ exp ((J * charge p θ + 0.000001) / H)
+  partial_bound : DiagonalRamseyImpl.tilt p θ h ≤ exp ((J * charge p θ + 0.000001) / H)
   correct_bound : exp ((H : ℝ) * (15 * (2 * (1 - h) / a) ^ 2)) ≤ 1 + 1e-36
 
 variable {ι : Type} {h p J a θ : ℝ} {μ : ι → ℝ} {X : Finset ι} {H : ℕ}
@@ -167,7 +167,7 @@ theorem cost_partial : A.cost (A.tilt v θ) ^ H ≤ exp (partialCost p J θ) := 
   let c := boost (A.mass v) θ ^ h⁻¹
   let d := (1 - θ : ℝ) ^ h⁻¹
   let t := 1 + 0.000001 / (H : ℝ)
-  let Z := DiagonalRamsey.tilt p θ h
+  let Z := DiagonalRamseyImpl.tilt p θ h
   have hθ := b.positive
   have htθ := b.lt_one
   have hd : 0 ≤ d := Real.rpow_nonneg (by linarith) _
