@@ -1,0 +1,300 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Eventual Upper Bound R(k, k) ≤ ⌊(623 / 200)^k⌋ for Diagonal Ramsey Numbers"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving the eventual exponential upper bound
+    R(k, k) ≤ ⌊(623 / 200)^k⌋ = ⌊3.115^k⌋ for two-colour diagonal Ramsey numbers (Erdős Problem
+    #77). Using three local definitions built over Mathlib primitives (EventualUpper, ForcesMono,
+    and diagonalRamseyNumber), the compared Challenge.lean interface states four main upper-bound
+    theorems: diagonal_ramsey (EventualUpper (623 / 200) for SimpleGraph (Fin n)),
+    ramsey_two_edge_colours (eventually ForcesMono k ⌊(623 / 200 : ℝ) ^ k⌋₊),
+    diagonalRamseyNumber_le_floor (eventually diagonalRamseyNumber k ≤ ⌊(623 / 200 : ℝ) ^ k⌋₊),
+    and diagonalRamseyNumber_growth_rate
+    (Filter.limsup (fun k => (diagonalRamseyNumber k : ℝ) ^ ((k : ℝ)⁻¹)) Filter.atTop ≤ 623 / 200).
+    To certify definition fidelity, Challenge.lean also exports forcesMono_iff_simpleGraph
+    (equivalence between the edge-colouring and SimpleGraph formulations for all k and n),
+    diagonalRamseyNumber_isLeast (finiteness and exact minimality of the sInf definition for every
+    k : ℕ), and the exact small Ramsey anchors diagonalRamseyNumber_one (R(1, 1) = 1),
+    diagonalRamseyNumber_two (R(2, 2) = 2), and diagonalRamseyNumber_three (R(3, 3) = 6). For
+    sufficiently large k, the asymptotic base 623 / 200 = 3.115 is smaller than the bases in the
+    cited literature: Erdős–Szekeres (1935, base 4), Campos–Griffiths–Morris–Sahasrabudhe (2023,
+    4 - ε), Gupta–Ndiaye–Norin–Wei (2024, 3.8 / 3.7992...), Lu–Wang (2026, 3.69507),
+    Zhao–Booth-Clibborn–Schwahn (2026, 3.4986238), and Chen–Fan–Wang (2026, 3.4451); global
+    priority relative to the full literature outside these cited works is not claimed or verified.
+    Scope boundary: the threshold K : ℕ is existential and non-effective; this repository provides
+    no explicit K, no lower bound, no off-diagonal or multicolour Ramsey bounds, and does not
+    resolve the existence or exact value of lim_{k → ∞} R(k, k)^(1 / k). All 9 compared theorems
+    in Solution.lean match Challenge.lean in Lean 4.35.0 with zero sorry outside Challenge.lean,
+    zero native_decide, and only the three standard Lean axioms (propext, Classical.choice,
+    Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - "05D10"
+    - "05C55"
+sources:
+  - title: "Eventual upper bound R(k, k) ≤ ⌊(623 / 200)^k⌋ for two-colour diagonal Ramsey numbers"
+    type: original-proof
+    authors:
+      - Toru Tanaka
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original machine-checked proof of EventualUpper (623 / 200) and the derived diagonal Ramsey
+      theorems (diagonal_ramsey, ramsey_two_edge_colours, diagonalRamseyNumber_le_floor,
+      diagonalRamseyNumber_growth_rate) together with the definition-fidelity certifications in
+      Challenge.lean. First merged in autonomy414941/truth-mines pull request #453 (commit
+      1fd8fcaab915589c50e4ab690a7b03d0b465ff5e) and packaged here as a standalone Palomar
+      Comparator repository; no separate preprint or peer-reviewed paper accompanies this
+      formalization.
+  - title: "A new upper bound for diagonal Ramsey numbers R(n, n)"
+    type: paper
+    id: "arXiv:2612.04894"
+    location: "arXiv:2612.04894 (2026)"
+    authors:
+      - Guantao Chen
+      - Qiong Fan
+      - Chunxiang Wang
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proved R(n, n) ≤ 3.4451^n for all sufficiently large n.
+  - title: "Retained-Set Descent for Diagonal Ramsey Numbers"
+    type: paper
+    id: "arXiv:2609.14525"
+    location: "arXiv:2609.14525 (2026)"
+    authors:
+      - Zhipeng Lu
+      - Sichen Wang
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proved R(k, k) ≤ 3.69507^k for all sufficiently large k.
+  - title: "Optimizing the CGMS upper bound on Ramsey numbers"
+    type: paper
+    id: "arXiv:2407.19026"
+    location: "arXiv:2407.19026 (2024)"
+    authors:
+      - Parth Gupta
+      - Ndiame Ndiaye
+      - Sergey Norin
+      - Louis Wei
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Established R(k, k) ≤ (3.8)^(k + o(k)) (specifically (3.7992...)^(k + o(k))).
+  - title: "An exponential improvement for diagonal Ramsey"
+    type: paper
+    id: "arXiv:2303.09521"
+    location: "arXiv:2303.09521 (2023)"
+    authors:
+      - Marcelo Campos
+      - Simon Griffiths
+      - Robert Morris
+      - Julian Sahasrabudhe
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Obtained the first exponential improvement over the Erdős–Szekeres bound, proving
+      R(k, k) ≤ (4 - ε)^k for some constant ε > 0.
+  - title: "A new upper bound for diagonal Ramsey numbers"
+    type: paper
+    id: "doi:10.4007/annals.2009.170.941"
+    location: "Annals of Mathematics 170(2) (2009), 941-960"
+    authors:
+      - David Conlon
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Obtained a superpolynomial (subexponential) improvement over the Erdős–Szekeres upper bound
+      on diagonal Ramsey numbers R(k, k).
+  - title: "Some remarks on the theory of graphs"
+    type: paper
+    id: "doi:10.1090/S0002-9904-1947-08785-1"
+    location: "Bulletin of the American Mathematical Society 53(4) (1947), 292-294"
+    authors:
+      - Paul Erdős
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Established the probabilistic lower bound R(k, k) ≥ ⌊2^(k / 2)⌋ and framed the question of
+      determining the exponential growth rate of R(k, k) (Erdős Problem #77).
+  - title: "A combinatorial problem in geometry"
+    type: paper
+    location: "Compositio Mathematica 2 (1935), 463-470"
+    authors:
+      - Paul Erdős
+      - George Szekeres
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proved the classical upper bound R(k, k) ≤ choose(2k - 2, k - 1) ≤ 4^k.
+  - title: "On a Problem of Formal Logic"
+    type: paper
+    id: "doi:10.1112/plms/s2-30.1.264"
+    location: "Proceedings of the London Mathematical Society s2-30(1) (1930), 264-286"
+    authors:
+      - F. P. Ramsey
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Established the finiteness of the Ramsey numbers R(k, k) for all k.
+  - title: "Erdős Problem #77: Exponential growth rate of R(k, k)"
+    type: web discussion
+    id: "https://www.erdosproblems.com/77"
+    location: "Erdős Problems database, problem #77"
+    contributors:
+      - name: Paul Erdős
+        role: problem-proposer
+      - name: Thomas Bloom
+        role: curator
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Open problem page asking for the value of lim_{k → ∞} R(k, k)^(1 / k), with classical
+      bounds √2 ≤ liminf ≤ limsup ≤ 4.
+related_formalizations:
+  - id: "PALOMAR-2026-12-11-000041"
+    relationship: independent
+    note: >-
+      Gabriel Dahia (gdahia/MulticolourRamsey), Lean 4 formalization of
+      Balister–Bollobás–Campos–Griffiths–Hurley–Morris–Sahasrabudhe–Tiba (J. Amer. Math. Soc. 39
+      (2026), 765–780), proving multicolour Ramsey upper bounds and the two-colour exponential
+      improvement R(k, k) ≤ exp(-δ k) 4^k (SimpleGraph.exists_eventually_ramseyNumber_fin_two_le_exp_mul_pow').
+  - id: "https://github.com/sichen-wang/diagonal-ramsey-numbers"
+    relationship: independent
+    note: >-
+      Zhipeng Lu and Sichen Wang, Lean 4.32.1 formalization accompanying arXiv:2609.14525 proving
+      R(k, k) ≤ 3.69507^k for all sufficiently large k.
+  - id: "https://github.com/w2ll2am/diagonal-ramsey"
+    relationship: independent
+    note: >-
+      Zhipu Zhao, William Booth-Clibborn, and Casper Schwahn, Lean 4 formalization proving
+      R(k, k) ≤ 3.4986238^k for all sufficiently large k (building on
+      sichen-wang/diagonal-ramsey-numbers).
+  - id: "https://github.com/autonomy414941/truth-mines/pull/453"
+    relationship: other
+    note: >-
+      Source monorepo pull request by Toru Tanaka merged on 2026-12-15 at commit
+      1fd8fcaab915589c50e4ab690a7b03d0b465ff5e (TruthMines/DiagonalRamsey/), packaged here as a
+      standalone Palomar Comparator repository with a proof-free Challenge.lean interface,
+      definition-fidelity certifications, and derived ForcesMono, diagonalRamseyNumber, and
+      Filter.limsup theorems.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 9 compared theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
+    native_decide, and zero sorries outside Challenge.lean. Out of scope: explicit finite
+    threshold K, lower bounds on R(k, k), off-diagonal or multicolour Ramsey numbers, and the
+    existence or exact value of lim_{k → ∞} R(k, k)^(1 / k).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) mathematical development and the complete Lean 4.35.0 formalization of the 36
+        modules in autonomy414941/truth-mines pull request #453 (merged 2026-12-15 at commit
+        1fd8fcaab915589c50e4ab690a7b03d0b465ff5e; per-commit model identifiers were not logged in
+        git metadata); and (2) an Antigravity agent session on 2026-12-15 carrying out standalone
+        Palomar Comparator packaging, separating the proof-free Challenge.lean interface, mirroring
+        definitions in DiagonalRamseyImpl/ChallengeDefs.lean, proving the 9 compared theorems in
+        DiagonalRamseyImpl/Export.lean (including forcesMono_iff_simpleGraph,
+        diagonalRamseyNumber_isLeast, and exact anchors R(1, 1) = 1, R(2, 2) = 2, R(3, 3) = 6),
+        verifying all citations and Palomar Registry entries live, and running the deterministic
+        hygiene audit and remote Lean 4.35.0 / Comparator verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proofs, checking that all 9 theorem declarations in Solution.lean match the types in
+    Challenge.lean using only the permitted standard axioms. Literature comparisons and prior-art
+    searches are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Five modeling, interface, and scope details deserve explicit disclosure:
+    (1) Equivalent graph and edge-colouring encodings: EventualUpper is stated over
+    SimpleGraph (Fin n) using G.IsNClique k S ∨ Gᶜ.IsNClique k S, while ForcesMono is stated over
+    colour : Fin n → Fin n → Bool read strictly on ordered pairs x < y (ignoring entries with
+    x ≥ y so every function represents an undirected two-colouring of K_n). Exact equivalence for
+    all k and n is certified by forcesMono_iff_simpleGraph.
+    (2) Non-effective existential threshold: diagonal_ramsey, ramsey_two_edge_colours, and
+    diagonalRamseyNumber_le_floor assert ∃ K : ℕ, ... without computing an explicit numerical K.
+    (3) Non-degeneracy of sInf and k = 0 convention: diagonalRamseyNumber k is defined via
+    sInf {n : ℕ | ForcesMono k n} on ℕ (where sInf ∅ = 0). The theorem
+    diagonalRamseyNumber_isLeast certifies that {n : ℕ | ForcesMono k n} is nonempty for every
+    k : ℕ and that diagonalRamseyNumber k is its least element; diagonalRamseyNumber_one,
+    diagonalRamseyNumber_two, and diagonalRamseyNumber_three anchor R(1, 1) = 1, R(2, 2) = 2,
+    and R(3, 3) = 6. At k = 0, the empty Finset satisfies s.card = 0 vacuously on Fin 0, giving
+    diagonalRamseyNumber 0 = 0; all headline asymptotic theorems quantify over k ≥ K or
+    Filter.atTop.
+    (4) Non-degeneracy of ℝ-valued Filter.limsup: in Mathlib, Filter.limsup on ℝ falls back to
+    sInf ∅ = 0 when a sequence is not eventually bounded above. Here diagonalRamseyNumber_le_floor
+    certifies 0 ≤ (diagonalRamseyNumber k : ℝ) ^ ((k : ℝ)⁻¹) ≤ 623 / 200 for all k ≥ max K 1,
+    ensuring the sequence is eventually bounded in [0, 623 / 200] and
+    diagonalRamseyNumber_growth_rate is non-degenerate.
+    (5) Local definitions and scope boundary: EventualUpper, ForcesMono, and diagonalRamseyNumber
+    are local definitions built over Mathlib primitives (SimpleGraph, Finset, sInf). Out of scope:
+    explicit finite K, lower bounds on R(k, k), off-diagonal or multicolour Ramsey numbers, and
+    the existence or exact value of lim_{k → ∞} R(k, k)^(1 / k).
+review:
+  status: unchecked
+  reviewers:
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator verification (--paranoid and renamed-module) on the formal proofs"
+    - "Live Crossref DOI, DataCite arXiv, and Palomar Registry lookups, plus deterministic repository audit (not kernel-verified)"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Mechanical verification checks only the
+    Lean proofs of the 9 compared declarations against Challenge.lean; literature comparisons and
+    prior-art checks against Crossref, DataCite, and the live Palomar Registry are not
+    kernel-verified and are subject to coverage limits outside the searched venues.
+alignment:
+  namespace: DiagonalRamsey
+  statements:
+    - source: "Definition fidelity: equivalence between ForcesMono k n and the SimpleGraph clique/independent-set formulation for all k, n : ℕ"
+      lean: "DiagonalRamsey.forcesMono_iff_simpleGraph"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: finiteness and exact minimality of diagonalRamseyNumber k = sInf {n : ℕ | ForcesMono k n} for every k : ℕ"
+      lean: "DiagonalRamsey.diagonalRamseyNumber_isLeast"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: exact small diagonal Ramsey anchor R(1, 1) = 1"
+      lean: "DiagonalRamsey.diagonalRamseyNumber_one"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: exact small diagonal Ramsey anchor R(2, 2) = 2"
+      lean: "DiagonalRamsey.diagonalRamseyNumber_two"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: exact small diagonal Ramsey anchor R(3, 3) = 6"
+      lean: "DiagonalRamsey.diagonalRamseyNumber_three"
+      module: Challenge
+      status: proved
+    - source: "Main SimpleGraph upper bound: EventualUpper (623 / 200)"
+      lean: "DiagonalRamsey.diagonal_ramsey"
+      module: Challenge
+      status: proved
+    - source: "Two-edge-colouring upper bound: ∃ K, ∀ k ≥ K, ForcesMono k ⌊(623 / 200)^k⌋"
+      lean: "DiagonalRamsey.ramsey_two_edge_colours"
+      module: Challenge
+      status: proved
+    - source: "Diagonal Ramsey number bound: ∃ K, ∀ k ≥ K, R(k, k) ≤ ⌊(623 / 200)^k⌋"
+      lean: "DiagonalRamsey.diagonalRamseyNumber_le_floor"
+      module: Challenge
+      status: proved
+    - source: "Asymptotic growth-rate bound: limsup_{k → ∞} R(k, k)^(1 / k) ≤ 623 / 200"
+      lean: "DiagonalRamsey.diagonalRamseyNumber_growth_rate"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
